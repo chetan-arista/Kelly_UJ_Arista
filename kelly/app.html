@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Kelly</title>
+  <link rel="icon" href="icons/icon32.png">
+  <link rel="stylesheet" href="app.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <img src="icons/icon48.png" alt="" width="28" height="28">
+      <div>
+        <h1>Kelly</h1>
+        <p class="tab-only">Pick Ticket Inquiry + Export by UPC → EDI Ticket &amp; Label Template</p>
+      </div>
+    </div>
+    <div class="top-actions">
+      <button class="icon-btn popup-only" id="expandBtn" type="button" aria-label="Open in a full tab" title="Open in a full tab">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-8 8M10 5H6a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2v-4"/></svg>
+      </button>
+      <button class="icon-btn" id="settingsBtn" type="button" aria-label="Settings" title="Settings">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7Z"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1.08-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1.08 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09c-.66 0-1.25.4-1.51 1Z"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main class="container" id="main">
+    <!-- STEP 1 -->
+    <section class="step" aria-labelledby="step1">
+      <h2 id="step1"><span class="step-num">1</span> Add the two reports</h2>
+      <p class="muted lead">Drop both files at once, in any order. Each one is recognised from its column headings.</p>
+
+      <p class="saved-banner" id="savedBanner" role="status" hidden></p>
+
+      <div class="drop-grid">
+        <div class="drop" id="drop-pickTicket" data-slot="pickTicket" tabindex="0" role="button"
+             aria-describedby="drop-pickTicket-status">
+          <div class="drop-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="M9 12h6M9 16h4"/></svg>
+          </div>
+          <div class="drop-body">
+            <h3>Pick Ticket Inquiry</h3>
+            <p class="drop-status" id="drop-pickTicket-status" aria-live="polite">Drop .xlsx here or <u>browse</u></p>
+          </div>
+          <button class="clear-btn" type="button" aria-label="Remove Pick Ticket Inquiry file" hidden>&times;</button>
+        </div>
+
+        <div class="drop" id="drop-exportUpc" data-slot="exportUpc" tabindex="0" role="button"
+             aria-describedby="drop-exportUpc-status">
+          <div class="drop-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M4 6v12M7 6v12M10 6v12M14 6v12M16 6v12M20 6v12"/></svg>
+          </div>
+          <div class="drop-body">
+            <h3>Export by UPC</h3>
+            <p class="drop-status" id="drop-exportUpc-status" aria-live="polite">Drop .xlsx here or <u>browse</u></p>
+          </div>
+          <button class="clear-btn" type="button" aria-label="Remove Export by UPC file" hidden>&times;</button>
+        </div>
+      </div>
+      <input type="file" id="fileInput" accept=".xlsx,.csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,text/csv" multiple hidden>
+    </section>
+
+    <!-- STEP 2 -->
+    <section class="step" id="review" aria-labelledby="step2" hidden>
+      <h2 id="step2"><span class="step-num">2</span> Review</h2>
+
+      <div class="block-panel" id="blockPanel" role="alert" hidden>
+        <div class="block-icon" aria-hidden="true">!</div>
+        <div class="block-body">
+          <h3 id="blockTitle"></h3>
+          <ul id="blockLines"></ul>
+          <p class="block-fix"><b>What to do:</b> <span id="blockFix"></span></p>
+          <p class="block-note">Nothing was created. Remove a file with × and add the right one.</p>
+        </div>
+      </div>
+
+      <div class="stats" id="stats" aria-live="polite"></div>
+
+      <form class="fields" id="headerForm" autocomplete="off" novalidate>
+        <label><span class="lbl">Company Name <span class="src">Division Name</span></span>
+          <input name="company" required>
+        </label>
+        <div class="date-field" role="group" aria-labelledby="dateLbl">
+          <label for="dateInput" id="dateLbl" class="lbl">Date <span class="not-today" id="notToday" hidden>not today</span></label>
+          <div class="date-wrap">
+            <input id="dateInput" name="date" type="date" required aria-describedby="dateHuman">
+            <button type="button" class="cal-btn" id="calBtn" aria-label="Open calendar" title="Open calendar">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18M8 14h2M14 14h2M8 17h2"/></svg>
+            </button>
+          </div>
+          <div class="date-quick">
+            <button type="button" class="chip" data-days="0">Today</button>
+            <button type="button" class="chip" data-days="1">Tomorrow</button>
+            <span class="date-human" id="dateHuman" aria-live="polite"></span>
+          </div>
+        </div>
+        <label><span class="lbl">Trading Partner <span class="src">Cust Name</span></span>
+          <input name="tradingPartner">
+        </label>
+        <label><span class="lbl">Contact</span>
+          <input name="contact">
+        </label>
+        <label><span class="lbl">PO# <span class="src">Customer PO</span></span>
+          <input name="po" required inputmode="numeric">
+        </label>
+        <label><span class="lbl">Phone#</span>
+          <input name="phone" type="tel">
+        </label>
+        <label><span class="lbl">Rush (extra charge)</span>
+          <input name="rush" placeholder="Leave blank if not a rush">
+        </label>
+        <label><span class="lbl">Email</span>
+          <input name="email">
+        </label>
+      </form>
+
+      <details class="issues" id="issues" open hidden>
+        <summary id="issuesSummary">Checks</summary>
+        <ul id="issuesList"></ul>
+      </details>
+
+      <div class="table-wrap" tabindex="0" aria-label="Preview of the label template rows">
+        <table id="preview">
+          <thead><tr></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="actionbar" id="actionbar" hidden>
+    <div class="actionbar-inner">
+      <div class="file-out">
+        <span class="muted">Output file</span>
+        <strong id="outName">—</strong>
+      </div>
+      <div class="actions">
+        <button type="button" class="btn ghost" id="resetBtn">Start over</button>
+        <button type="button" class="btn primary" id="downloadBtn">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-4-4m4 4 4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
+          <span id="downloadLabel">Download .xlsx</span>
+        </button>
+      </div>
+    </div>
+  </footer>
+
+  <div class="drag-overlay" id="dragOverlay" aria-hidden="true">
+    <div>Drop the Pick Ticket Inquiry and/or Export by UPC files</div>
+  </div>
+
+  <div class="toasts" id="toasts" role="status" aria-live="polite"></div>
+
+  <dialog id="settings" aria-labelledby="settingsTitle">
+    <form method="dialog" id="settingsForm">
+      <h2 id="settingsTitle">Settings</h2>
+
+      <fieldset>
+        <legend>Default sender details</legend>
+        <p class="muted small">Pre-filled on every new template. Edits on the Review screen are remembered too.</p>
+        <label><span class="lbl">Contact</span> <input name="contact"></label>
+        <label><span class="lbl">Phone#</span> <input name="phone" type="tel"></label>
+        <label><span class="lbl">Email</span> <input name="email"></label>
+      </fieldset>
+
+      <div class="dialog-actions">
+        <button type="button" class="btn ghost" id="restoreDefaults">Restore defaults</button>
+        <span class="spacer"></span>
+        <button type="button" class="btn ghost" id="cancelSettings">Cancel</button>
+        <button value="save" class="btn primary">Save</button>
+      </div>
+    </form>
+  </dialog>
+</body>
+</html>

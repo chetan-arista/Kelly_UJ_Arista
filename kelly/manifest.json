@@ -1,0 +1,29 @@
+{
+  "manifest_version": 3,
+  "name": "Kelly",
+  "short_name": "Kelly",
+  "version": "1.6.0",
+  "description": "Builds the EDI Ticket and Label Template from a Pick Ticket Inquiry and an Export by UPC report — offline, in seconds.",
+  "minimum_chrome_version": "116",
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_title": "Kelly — EDI label builder",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png"
+    },
+    "default_popup": "app.html"
+  },
+  "permissions": [
+    "storage"
+  ],
+  "offline_enabled": true,
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'"
+  }
+}
